@@ -225,15 +225,32 @@ Converts an integer or decimal into its Kreyòl word form. It also supports nega
 ```python
 from kreyolib.convert.num_to_text import num_to_text
 
-print(num_to_text(223))  # 'de san venntwa'
-print(num_to_text(1_000_000))  # 'yon milyon'
-print(num_to_text(12.4))  # 'douz pwen kat'
-print(num_to_text(-5))  # 'mwens senk'
-print(num_to_text(400_034))  # 'kat san mil trannkat'
-print(num_to_text(0.17))  # 'zewo pwen disèt'
-print(num_to_text(0.014))  # 'zewo pwen zewo katòz'
-print(num_to_text(42, ordinal=True))  # 'san vennkatryèm'
-print(num_to_text(124, ordinal=True))  # 'karanndezyèm'
+print(num_to_text(223))
+# 'de san venntwa'
+
+print(num_to_text(1_000_000))
+# 'yon milyon'
+
+print(num_to_text(12.4))
+# 'douz pwen kat'
+
+print(num_to_text(-5))
+# 'mwens senk'
+
+print(num_to_text(400_034))
+# 'kat san mil trannkat'
+
+print(num_to_text(0.17))
+# 'zewo pwen disèt'
+
+print(num_to_text(0.014))
+# 'zewo pwen zewo katòz'
+
+print(num_to_text(42, ordinal=True))
+# 'san vennkatryèm'
+
+print(num_to_text(124, ordinal=True))
+# 'karanndezyèm'
 ```
 
 #### Text to Number ([API](https://github.com/AyitiDev/kreyolib/blob/main/API_REFERENCES.md#kreyolibconverttext_to_numtext_to_num))
@@ -243,14 +260,29 @@ Converts Kreyòl number words back into an integer or float. The converter suppo
 ```python
 from kreyolib.convert.text_to_num import text_to_num
 
-print(text_to_num("de san venntwa"))  # 223
-print(text_to_num("yon milyon san uit"))  # 1000108
-print(text_to_num("douz pwen kat"))  # 12.4
-print(text_to_num("mwens de san"))  # -200
-print(text_to_num("de mil de san"))  # 200200
-print(text_to_num("de san de mil"))  # 202000
-print(text_to_num("zewo pwen zewo uit"))  # 0.08
-print(text_to_num("de san", fuzzy=False))  # 200 (exact words only)
+print(text_to_num("de san venntwa"))
+# 223
+
+print(text_to_num("yon milyon san uit"))
+# 1000108
+
+print(text_to_num("douz pwen kat"))
+# 12.4
+
+print(text_to_num("mwens de san"))
+# -200
+
+print(text_to_num("de mil de san"))
+# 200200
+
+print(text_to_num("de san de mil"))
+# 202000
+
+print(text_to_num("zewo pwen zewo uit"))
+# 0.08
+
+print(text_to_num("de san", fuzzy=False))
+# 200 (exact words only)
 
 try:
     text_to_num("de sann", fuzzy=False)  # "sann" is not an exact word

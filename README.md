@@ -466,17 +466,17 @@ CHAT_ABBRVS_MAP["bjr"]
 
 ### Sample Sentences ([API](https://github.com/AyitiDev/kreyolib/blob/main/API_REFERENCES.md#kreyolib.corpus.sample_sentences))
 
-1,000 Haitian Creole sentences as a `set`, for tests, examples, and experimentation. Sampled from the CMU Haitian newswire corpus with a fixed seed, so the sample is reproducible.
+1,000 Haitian Creole sentences as a `set`, for tests, examples, and experimentation. Sampled from the MIT-Haiti educational corpus (via CreoleVal) with a fixed seed, so the sample is reproducible.
 
 ```python
 len(SAMPLE_SENTENCES)
 # 1000
 
 sorted(SAMPLE_SENTENCES)[43]
-# '400 konvansyonè yo ki tyeke nan otèl Cherry Hill Hilton nan se kèk nan pi gwo kliyan otèl lan.'
+# '1- Site kat (4) règ ijyèn ki gen rapò ak kò ki ka ede yon moun rete an sante.'
 ```
 
-The sentences are a modified derivative of the CMU corpus, so the full CMU data license notice is embedded in the [module source](https://github.com/AyitiDev/kreyolib/blob/main/src/kreyolib/corpus/sample_sentences.py), as its condition 1 requires. Regenerate with `python scripts/build_sent_corpus.py`.
+The sentences are a modified derivative of the MIT-Haiti corpus, licensed under CC 4.0. The source and license notice is embedded in the [module source](https://github.com/AyitiDev/kreyolib/blob/main/src/kreyolib/corpus/sample_sentences.py). Regenerate with `python scripts/build_sent_corpus.py`.
 
 ## Advanced Models & Intelligence
 

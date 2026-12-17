@@ -115,3 +115,14 @@ from kreyolib.tagger.pos import tag
 def test_pos_tagging(inputs, expected):
     """Test POS tagger with extended string and tokenized inputs."""
     assert tag(inputs) == expected
+
+
+def test_pos_tagging_no_contraction_split():
+    """Test that contractions_split=False keeps a 1-to-1 token match."""
+    tokens = ["Mwen", "ap", "vini", "demen", "."]
+    tagged = tag(tokens, contractions_split=False)
+    assert [tok for tok, _ in tagged] == tokens
+
+    tokens = ["Map", "vini", "demen", "."]
+    tagged = tag(tokens, contractions_split=False)
+    assert [tok for tok, _ in tagged] == tokens

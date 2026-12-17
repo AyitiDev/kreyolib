@@ -106,7 +106,9 @@ def _is_pron_aux(i: int, tokens: list[str]) -> bool:
     return False
 
 
-def _postprocess_tokens(tokens: list[str]) -> list[str]:
+def _postprocess_tokens(
+    tokens: list[str], contractions_split: bool = True
+) -> list[str]:
     """Postprocess tokens to handle misclassified cases."""
     fr_names = _get_names_set()
     processed_tokens = []
@@ -117,7 +119,7 @@ def _postprocess_tokens(tokens: list[str]) -> list[str]:
             tag = "VERB"
         elif tok_lower == "kisa":
             tag = "PRON"
-        elif _is_pron_aux(i, tokens):
+        elif contractions_split and _is_pron_aux(i, tokens):
             pronoun = CONTRACTIONS_MAP[tok_lower[0]]
             processed_tokens.append(
                 (pronoun.capitalize() if tok[0].isupper() else pronoun, "PRON")
@@ -130,11 +132,16 @@ def _postprocess_tokens(tokens: list[str]) -> list[str]:
     return processed_tokens
 
 
-def tag(inputs: str | list[str]) -> list[tuple[str, str]]:
+def tag(
+    inputs: str | list[str], contractions_split: bool = True
+) -> list[tuple[str, str]]:
     """Tag a string or a list of tokens with their respective POS classes.
 
     Args:
         inputs: Raw text string to be tokenized or an already tokenized list of strings.
+        contractions_split: If True (default), split clitic contractions such as
+            "map" into "m" "ap". If False, keep the input token boundaries so the
+            output has a 1-to-1 match with the input tokens.
 
     Returns:
         A list of tuples containing each token and its corresponding part-of-speech tag.
@@ -143,8 +150,12 @@ def tag(inputs: str | list[str]) -> list[tuple[str, str]]:
         return []
 
     tokens = _tokenizer.tokenize(inputs) if isinstance(inputs, str) else inputs
-    preprocessed_tokens = _preprocess_tokens(tokens)
-    return _postprocess_tokens(_get_model().tag(preprocessed_tokens))
+    preprocessed_tokens = (
+        _preprocess_tokens(tokens) if contractions_split else tokens
+    )
+    return _postprocess_tokens(
+        _get_model().tag(preprocessed_tokens), contractions_split=contractions_split
+    )
 
 
 if __name__ == "__main__":  # pragma: no cover

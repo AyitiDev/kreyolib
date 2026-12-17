@@ -106,9 +106,7 @@ def _is_pron_aux(i: int, tokens: list[str]) -> bool:
     return False
 
 
-def _postprocess_tokens(
-    tokens: list[str], contractions_split: bool = True
-) -> list[str]:
+def _postprocess_tokens(tokens: list[str], *, contractions_split: bool = True) -> list[str]:
     """Postprocess tokens to handle misclassified cases."""
     fr_names = _get_names_set()
     processed_tokens = []
@@ -132,9 +130,7 @@ def _postprocess_tokens(
     return processed_tokens
 
 
-def tag(
-    inputs: str | list[str], contractions_split: bool = True
-) -> list[tuple[str, str]]:
+def tag(inputs: str | list[str], *, contractions_split: bool = True) -> list[tuple[str, str]]:
     """Tag a string or a list of tokens with their respective POS classes.
 
     Args:
@@ -150,9 +146,7 @@ def tag(
         return []
 
     tokens = _tokenizer.tokenize(inputs) if isinstance(inputs, str) else inputs
-    preprocessed_tokens = (
-        _preprocess_tokens(tokens) if contractions_split else tokens
-    )
+    preprocessed_tokens = _preprocess_tokens(tokens) if contractions_split else tokens
     return _postprocess_tokens(
         _get_model().tag(preprocessed_tokens), contractions_split=contractions_split
     )

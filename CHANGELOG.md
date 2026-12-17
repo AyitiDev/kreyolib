@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Contraction split control in POS tagging**: Added a `contractions_split` flag (default `True`) to `tag()`. When set to `False`, `tag()` skips contraction splitting and keeps a 1-to-1 match between input tokens and returned `(token, tag)` pairs.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

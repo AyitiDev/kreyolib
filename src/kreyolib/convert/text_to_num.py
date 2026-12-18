@@ -37,9 +37,23 @@ def _aggregate_seq(seq: list[int]) -> int:
     """Aggregate number values by applying scale multipliers to the current group."""
     total = 0
     current = 0
+    last_large_scale = None
+    group_has_hundred = False
 
     for num in seq:
         if num >= MIN_SCALE:
+            if num == MIN_SCALE:
+                if group_has_hundred:
+                    msg = "scale 'san' can only appear once in each group"
+                    raise ValueError(msg)
+                group_has_hundred = True
+            else:
+                if last_large_scale is not None and num >= last_large_scale:
+                    msg = "large scales must be in strictly descending order"
+                    raise ValueError(msg)
+                last_large_scale = num
+                group_has_hundred = False
+
             if current == 0:
                 current = 1
             current *= num
@@ -100,6 +114,8 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
             - If "mwens" appears other than at the start
             - More than one decimal separator is present
             - consecutive identical word is found
+            - Large scales are not in strictly descending order
+            - "san" appears more than once in the same number group
     """
     tokens = text.lower().split()
     sign = 1  # -1 == negative

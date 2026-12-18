@@ -110,6 +110,9 @@ def test_text_to_num(input_text, fuzzy, expected):
         ("mil mil", "consecutive identical"),
         ("senk senk", "consecutive identical"),
         ("sann", "Unrecognized number word"),
+        ("mil milyon", "strictly descending"),
+        ("de mil twa mil", "strictly descending"),
+        ("de san twa san", "only appear once in each group"),
     ],
 )
 def test_text_to_num_guards(number, error_message):

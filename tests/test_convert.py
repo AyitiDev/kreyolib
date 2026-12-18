@@ -88,6 +88,12 @@ def test_num_to_text_guards(number, ordinal, error_message):
         ("mwen sis san mil katrevan", True, -600080),
         ("sen mil kant san senkant senk", True, 5455),
         ("kat milyon de san karantwa", True, 4_000_243),
+        ("yon", False, 1),
+        ("youn", False, 1),
+        ("yon milyon san mil", False, 1_100_000),
+        ("de milyon twa san karant senk mil sis san swasanndizuit", False, 2_345_678),
+        ("senk san mil senk san", False, 500_500),
+        ("yon milyon mil", False, 1_001_000),
     ],
 )
 def test_text_to_num(input_text, fuzzy, expected):

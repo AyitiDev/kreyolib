@@ -1,5 +1,7 @@
-from kreyolib._fuzzy import _fuzzy_find
+from kreyolib._fuzzy import fuzz_find
 from kreyolib.convert._num_vocab import TEXT_TO_NUM
+
+NUMBER_TOKENS = [*TEXT_TO_NUM, "mwens", "pwen", "vigil", "yon"]
 
 # A scale can multiply the preceding value
 # while that value is below the scale's next-order boundary
@@ -106,7 +108,7 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
     for i, tok in enumerate(tokens):
         word = tok
         if fuzzy:
-            word = _fuzzy_find(tok, i)
+            word = fuzz_find(tok, NUMBER_TOKENS) or tok
 
         if word in {"yon", "youn"}:
             word = "en"

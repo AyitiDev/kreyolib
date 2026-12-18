@@ -94,6 +94,16 @@ uv run ruff format && uv run ruff check --fix
 
 > If you are adding a dependency for your changes, prefer `uv add <package>` so the lockfile stays in sync.
 
+### Regenerate Lazy Imports
+
+Package `__init__.py` files use lazy imports generated with `mkinit`. If you add, remove, or rename a public function in a subpackage, update its `__submodules__` map in the package `__init__.py`, then run:
+
+```bash
+uv run python scripts/update_lazy_imports.py
+```
+
+The script runs `mkinit --lazy --nomods` on each subpackage and formats the generated files with `ruff`. Commit the regenerated files with your change.
+
 ---
 
 ## Committing and Branching

@@ -94,6 +94,16 @@ uv run ruff format && uv run ruff check --fix
 
 > If you are adding a dependency for your changes, prefer `uv add <package>` so the lockfile stays in sync.
 
+### Regenerate Lazy Imports
+
+Package `__init__.py` files use lazy imports through the shared `lazy_import` helper in `src/kreyolib/_lazy.py`. If you add, remove, or rename a public function in a subpackage, update its `__submodules__` and `__all__` values in the package `__init__.py`, then run:
+
+```bash
+uv run python scripts/update_lazy_imports.py
+```
+
+The script writes the short `__init__.py` template from `__submodules__` and `__all__`, then formats the files with `ruff`. Commit the regenerated files with your change.
+
 ---
 
 ## Committing and Branching

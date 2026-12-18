@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Contraction split control in POS tagging**: Added a `contractions_split` flag (default `True`) to `tag()`. When set to `False`, `tag()` skips contraction splitting and keeps a 1-to-1 match between input tokens and returned `(token, tag)` pairs.
 
+### Fixed
+
+- **`text_to_num()` number parsing**:
+  - `yon` and `youn` now return `1`. Large-scale groups now parse correctly, so values like `yon milyon san mil` and `de milyon twa san karant senk mil sis san swasanndizuit` return the expected numbers. The return annotation and docstring now say `int | float`.
+  - Large scales must now be in strictly descending order, and `san` can appear only once in each number group. Invalid forms now raise `ValueError`.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

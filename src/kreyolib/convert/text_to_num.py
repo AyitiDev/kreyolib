@@ -1,6 +1,6 @@
 from difflib import SequenceMatcher
 
-from kreyolib.convert._num_vocab import NUM_TO_TEXT, SCALES, TEXT_TO_NUM
+from kreyolib.convert._num_vocab import TEXT_TO_NUM
 
 # A scale can multiply the preceding value
 # while that value is below the scale's next-order boundary
@@ -9,6 +9,10 @@ MAX_VALUE_BEFORE_SCALE = 999
 # Minimum similarity score for a token to be accepted
 # as a valid number word
 CONFIDENCE_THRESHOLD = 0.82
+
+# Smallest scale value, and smallest scale that starts a new group
+MIN_SCALE = 100
+MIN_GROUP_SCALE = 1000
 
 
 def _fuzzy_find(token: str, tok_pos: int) -> str:
@@ -30,36 +34,36 @@ def _fuzzy_find(token: str, tok_pos: int) -> str:
 
 
 def _aggregate_seq(seq: list[int]) -> int:
-    """Aggregate number values by applying hierarchical scale multipliers."""
-    last_scale = 0
-    last_scaled = False
-    results = []
+    """Aggregate number values by applying scale multipliers to the current group."""
+    total = 0
+    current = 0
+    last_large_scale = None
+    group_has_hundred = False
 
     for num in seq:
-        text = NUM_TO_TEXT[num]
-
-        if text in SCALES:
-            scale = SCALES[text]
-
-            # A lower scale after a scaled value starts a new group.
-            if not results or (last_scaled and scale < last_scale):
-                results.append(num)
-
-            # A higher scale applies to the entire accumulated value.
-            elif scale > last_scale:
-                results = [sum(results) * num]
-
-            # An equal scale multiplies the current group.
+        if num >= MIN_SCALE:
+            if num == MIN_SCALE:
+                if group_has_hundred:
+                    msg = "scale 'san' can only appear once in each group"
+                    raise ValueError(msg)
+                group_has_hundred = True
             else:
-                results[-1] *= num
+                if last_large_scale is not None and num >= last_large_scale:
+                    msg = "large scales must be in strictly descending order"
+                    raise ValueError(msg)
+                last_large_scale = num
+                group_has_hundred = False
 
-            last_scale = scale
-            last_scaled = True
+            if current == 0:
+                current = 1
+            current *= num
+            if num >= MIN_GROUP_SCALE:
+                total += current
+                current = 0
         else:
-            results.append(num)
-            last_scaled = False
+            current += num
 
-    return sum(results)
+    return total + current
 
 
 def _finalize(
@@ -88,8 +92,8 @@ def _finalize(
     return sign * result
 
 
-def text_to_num(text: str, *, fuzzy: bool = True) -> int:
-    """Converts Haitian Creole number text into an integer using a left-to-right parser
+def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
+    """Converts Haitian Creole number text into an integer or float.
 
     Args:
         text: Number written as Haitian Creole words. When ``fuzzy`` is
@@ -100,7 +104,7 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int:
             vocabulary words are accepted.
 
     Returns:
-        The integer represented by the input text.
+        The integer or float represented by the input text.
 
     Raises:
         ValueError: Raised if:
@@ -110,6 +114,8 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int:
             - If "mwens" appears other than at the start
             - More than one decimal separator is present
             - consecutive identical word is found
+            - Large scales are not in strictly descending order
+            - "san" appears more than once in the same number group
     """
     tokens = text.lower().split()
     sign = 1  # -1 == negative
@@ -125,11 +131,11 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int:
         if fuzzy:
             word = _fuzzy_find(tok, i)
 
+        if word in {"yon", "youn"}:
+            word = "en"
+
         if word == prev_word:
             raise ValueError(f"consecutive identical word is not allowed: {text!r}")
-
-        if word == "yon":
-            continue
 
         if word == "mwens":
             if not i == 0:

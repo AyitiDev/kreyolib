@@ -43,6 +43,7 @@ from pyleri import (
     end_of_statement,
 )
 
+from kreyolib._fuzzy import fuzz_find
 from kreyolib.convert._datetime_vocab import (
     DATE_NORMALIZATIONS,
     LEXICAL_HOURS,
@@ -52,10 +53,21 @@ from kreyolib.convert._datetime_vocab import (
     WEEKDAYS,
     WEEKDAYS_TO_INDEX,
 )
+from kreyolib.convert._num_vocab import TEXT_TO_NUM
 from kreyolib.convert.text_to_num import text_to_num
 
 WEEKDAY_CLS = [MO, TU, WE, TH, FR, SA, SU]
-
+ALL_TOKENS = [
+    *TEXT_TO_NUM,
+    *MONTHS,
+    *WEEKDAYS,
+    *LEXICAL_HOURS.keys(),
+    *UNIT_TRANSLATION.keys(),
+    *"""
+        yon eka sa gen genyen nan fè pase jodi jodiya
+        avan aprè pwochèn kap vini edmi demen
+    """.split(),
+]
 _converter = None
 
 
@@ -364,7 +376,12 @@ class TextToDateTime:
         return err_msg
 
 
-def text_to_datetime(text: str, *, _ref: datetime | None = None) -> datetime:
+def text_to_datetime(
+    text: str,
+    *,
+    fuzzy: bool = True,
+    _ref: datetime | None = None,
+) -> datetime:
     """Parse date-like text into a datetime object.
 
     SupportedExpressions:
@@ -398,6 +415,8 @@ def text_to_datetime(text: str, *, _ref: datetime | None = None) -> datetime:
 
     Args:
         text: Text containing a date, relative date, duration, or timestamp.
+        fuzzy: If True (default), accept small spelling variations by
+            fuzzy-matching tokens against known date words.
         _ref: Internal reference datetime used for resolving relative
             expressions and deterministic testing.
 
@@ -421,6 +440,12 @@ def text_to_datetime(text: str, *, _ref: datetime | None = None) -> datetime:
         except (ValueError, OverflowError) as exc:
             raise ValueError(f"Invalid datetime: {text!r}") from exc
 
+    if fuzzy:
+        text = re.sub(
+            r"\w+",
+            lambda match: fuzz_find(match.group(0), ALL_TOKENS) or match.group(0),
+            text,
+        )
     return _converter.translate(text, _ref)
 
 

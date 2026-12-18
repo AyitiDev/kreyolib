@@ -144,29 +144,34 @@ def test_datetime_to_text(input_dt, relative, ref, expected):
 
 
 @pytest.mark.parametrize(
-    "input_text, expected",
+    "input_text, fuzzy, expected",
     [
-        ("2026-01-08 22:33", datetime(2026, 1, 8, 22, 33)),
-        ("samdi 1 janvye 2019", datetime(2019, 1, 1)),
-        ("2 fevr 2014", datetime(2014, 2, 2)),
-        ("sa gen yon ane", datetime(2025, 1, 1)),
-        ("sa gen 5 jou, kat semèn", datetime(2025, 11, 29)),
-        ("sa gen sèt jou", datetime(2025, 12, 25)),
-        ("semèn pase", datetime(2025, 12, 25)),
-        ("madi pase", datetime(2025, 12, 30)),
-        ("jedi pwochèn", datetime(2026, 1, 8)),
-        ("demen", datetime(2026, 1, 2)),
-        ("avan yè a 10:45", datetime(2025, 12, 30, 10, 45)),
-        ("apre demen a 15è eka", datetime(2026, 1, 3, 15, 15)),
-        ("jedi pase a 3è edmi", datetime(2025, 12, 25, 3, 30)),
-        ("semèn pwochèn a 10h", datetime(2026, 1, 8, 10)),
-        ("mwa kap vini a", datetime(2026, 2, 1)),
-        ("semèn sa", datetime(2026, 1, 1)),
-        ("mwa sa", datetime(2026, 1, 1)),
-        ("ane sa a", datetime(2026, 1, 1)),
-        ("demen a dizè", datetime(2026, 1, 2, 10)),
+        ("2026-01-08 22:33", False, datetime(2026, 1, 8, 22, 33)),
+        ("samdi 1 janvye 2019", False, datetime(2019, 1, 1)),
+        ("2 fevr 2014", False, datetime(2014, 2, 2)),
+        ("sa gen yon ane", False, datetime(2025, 1, 1)),
+        ("sa gen 5 jou, kat semèn", False, datetime(2025, 11, 29)),
+        ("sa gen sèt jou", False, datetime(2025, 12, 25)),
+        ("semèn pase", False, datetime(2025, 12, 25)),
+        ("madi pase", False, datetime(2025, 12, 30)),
+        ("jedi pwochèn", False, datetime(2026, 1, 8)),
+        ("demen", False, datetime(2026, 1, 2)),
+        ("avan yè a 10:45", False, datetime(2025, 12, 30, 10, 45)),
+        ("apre demen a 15è eka", False, datetime(2026, 1, 3, 15, 15)),
+        ("jedi pase a 3è edmi", False, datetime(2025, 12, 25, 3, 30)),
+        ("semèn pwochèn a 10h", False, datetime(2026, 1, 8, 10)),
+        ("mwa kap vini a", False, datetime(2026, 2, 1)),
+        ("semèn sa", False, datetime(2026, 1, 1)),
+        ("mwa sa", False, datetime(2026, 1, 1)),
+        ("ane sa a", False, datetime(2026, 1, 1)),
+        ("demen a dizè", False, datetime(2026, 1, 2, 10)),
+        ("samddi 1 janvye 2019", True, datetime(2019, 1, 1)),
+        ("2 fevriy 2014", True, datetime(2014, 2, 2)),
+        ("jedi pwochén", True, datetime(2026, 1, 8)),
+        ("sa gen sètt jou", True, datetime(2025, 12, 25)),
+        ("sa gen 5 jouu, kat semèn", True, datetime(2025, 11, 29)),
     ],
 )
-def test_text_to_datetime(input_text, expected):
-    """Test that text conversion produces correct datetime."""
-    assert text_to_datetime(input_text, _ref=REFERENCE) == expected
+def test_text_to_datetime(input_text, fuzzy, expected):
+    """Test that date-like text converts to the correct datetime."""
+    assert text_to_datetime(input_text, fuzzy=fuzzy, _ref=REFERENCE) == expected

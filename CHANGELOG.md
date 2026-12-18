@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Fuzzy spelling correction in `text_to_datetime()`**: Minor spelling errors in known date words are now corrected before parsing, such as `samddi` to `samdi` and `pwochén` to `pwochèn`. The new `fuzzy` flag defaults to `True`; set it to `False` to require exact spelling.
 - **Contraction split control in POS tagging**: Added a `contractions_split` flag (default `True`) to `tag()`. When set to `False`, `tag()` skips contraction splitting and keeps a 1-to-1 match between input tokens and returned `(token, tag)` pairs.
 
 ### Fixed

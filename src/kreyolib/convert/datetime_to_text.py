@@ -26,11 +26,12 @@ def _extract_relevant_parts(
         value = getattr(delta, unit)
 
         if value:
+            value = abs(value)
             if unit == "days":
-                week_value, value = divmod(value, 7)
-                if week_value and value == 0:
+                week_value, remainder = divmod(value, 7)
+                if week_value and remainder == 0:
                     unit, value = "weeks", week_value
-            parts.append((UNIT_TRANSLATION_REV[unit], abs(value)))
+            parts.append((UNIT_TRANSLATION_REV[unit], value))
 
         if len(parts) == max_relative_units:
             break
@@ -47,7 +48,7 @@ def _convert_to_relative(
     if isinstance(dt, timedelta):
         dt = ref + dt
 
-    delta = relativedelta(ref, dt)
+    delta = relativedelta(dt, ref)
 
     remaining_sec = (dt - ref).total_seconds()
     if abs(remaining_sec) < 1:

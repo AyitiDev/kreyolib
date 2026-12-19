@@ -1,36 +1,15 @@
-from difflib import SequenceMatcher
-
+from kreyolib._fuzzy import fuzz_find
 from kreyolib.convert._num_vocab import TEXT_TO_NUM
+
+NUMBER_TOKENS = [*TEXT_TO_NUM, "mwens", "pwen", "vigil", "yon"]
 
 # A scale can multiply the preceding value
 # while that value is below the scale's next-order boundary
 MAX_VALUE_BEFORE_SCALE = 999
 
-# Minimum similarity score for a token to be accepted
-# as a valid number word
-CONFIDENCE_THRESHOLD = 0.82
-
 # Smallest scale value, and smallest scale that starts a new group
 MIN_SCALE = 100
 MIN_GROUP_SCALE = 1000
-
-
-def _fuzzy_find(token: str, tok_pos: int) -> str:
-    """Finds the vocabulary word most similar to allowed number tokens."""
-    score, word = max(
-        (
-            SequenceMatcher(None, word, token).ratio(),
-            word,
-        )
-        for word in [*list(TEXT_TO_NUM), "mwens", "pwen", "vigil", "yon"]
-    )
-
-    if score < CONFIDENCE_THRESHOLD:
-        raise ValueError(
-            f"Unrecognized number word (token num {tok_pos}): "
-            f"{token!r} (best match: {word!r}, score: {score:.2f})"
-        )
-    return word
 
 
 def _aggregate_seq(seq: list[int]) -> int:
@@ -129,7 +108,7 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
     for i, tok in enumerate(tokens):
         word = tok
         if fuzzy:
-            word = _fuzzy_find(tok, i)
+            word = fuzz_find(tok, NUMBER_TOKENS) or tok
 
         if word in {"yon", "youn"}:
             word = "en"

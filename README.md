@@ -325,7 +325,17 @@ print(datetime_to_text(timedelta(hours=5), relative=True))
 
 #### Text to Datetime ([API](https://github.com/AyitiDev/kreyolib/blob/main/API_REFERENCES.md#kreyolibconverttext_to_datetimetext_to_datetime))
 
-Parses Kreyòl date and time expressions into a `datetime` object. It supports numeric timestamps, absolute dates, relative dates, relative durations, weekdays, periods, and common time expressions.
+Parses Kreyòl date and time expressions into a `datetime` object. It supports numeric timestamps, absolute dates, relative dates, relative durations, weekdays, periods, and common time expressions. By default, minor spelling variations in date words are corrected through fuzzy matching; pass `fuzzy=False` to require exact words only.
+
+```python
+print(text_to_datetime("samddi 1 janvye 2019"))
+# datetime(2019, 1, 1, 0, 0)
+
+try:
+    text_to_datetime("samddi 1 janvye 2019", fuzzy=False)
+except ValueError:
+    print("rejected (fuzzy matching disabled)")
+```
 
 > [!NOTE]
 > Relative expressions are resolved against the current time, so their resulting `datetime` may vary depending on when the function is called.

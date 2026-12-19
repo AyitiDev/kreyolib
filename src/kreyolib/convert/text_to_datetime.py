@@ -63,10 +63,25 @@ ALL_TOKENS = [
     *WEEKDAYS,
     *LEXICAL_HOURS.keys(),
     *UNIT_TRANSLATION.keys(),
-    *"""
-        yon eka sa gen genyen nan fè pase jodi jodiya
-        avan aprè pwochèn kap vini edmi demen
-    """.split(),
+    *[
+        "yon",
+        "eka",
+        "sa",
+        "gen",
+        "genyen",
+        "nan",
+        "fè",
+        "pase",
+        "jodi",
+        "jodiya",
+        "avan",
+        "aprè",
+        "pwochèn",
+        "kap",
+        "vini",
+        "edmi",
+        "demen",
+    ],
 ]
 _converter = None
 

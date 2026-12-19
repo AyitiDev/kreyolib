@@ -7,17 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
-
-### Changed
-
-- **Lazy package imports**: Package `__init__.py` files for `tagger`, `normalize`, `phonetics`, `tokenize`, `tokenize.bpe`, `convert`, and `corpus` now load submodules on first use. They share one `lazy_import` helper in `src/kreyolib/_lazy.py`. Public names in `__all__` stay the same, and `scripts/update_lazy_imports.py` regenerates the files.
-- **Sample sentence corpus source**: `SAMPLE_SENTENCES` now comes from the MIT-Haiti educational corpus (via CreoleVal, CC 4.0) instead of the CMU newswire corpus. The 1,000-sentence sample is rebuilt with the same fixed seed and filters.
+## [0.7.0] - 2026-12-19
 
 ### Added
 
 - **Fuzzy spelling correction in `text_to_datetime()`**: Minor spelling errors in known date words are now corrected before parsing, such as `samddi` to `samdi` and `pwochén` to `pwochèn`. The new `fuzzy` flag defaults to `True`; set it to `False` to require exact spelling.
 - **Contraction split control in POS tagging**: Added a `contractions_split` flag (default `True`) to `tag()`. When set to `False`, `tag()` skips contraction splitting and keeps a 1-to-1 match between input tokens and returned `(token, tag)` pairs.
+
+### Changed
+
+- **Lazy package imports**: Package `__init__.py` files for `tagger`, `normalize`, `phonetics`, `tokenize`, `tokenize.bpe`, `convert`, and `corpus` now load submodules on first use. They share one `lazy_import` helper in `src/kreyolib/_lazy.py`. Public names in `__all__` stay the same, and `scripts/update_lazy_imports.py` regenerates the files.
+- **Sample sentence corpus source**: `SAMPLE_SENTENCES` now comes from the MIT-Haiti educational corpus (via CreoleVal, CC 4.0) instead of the CMU newswire corpus. The 1,000-sentence sample is rebuilt with the same fixed seed and filters.
 
 ### Fixed
 

@@ -181,3 +181,24 @@ def test_datetime_to_text(input_dt, relative, ref, expected):
 def test_text_to_datetime(input_text, fuzzy, expected):
     """Test that date-like text converts to the correct datetime."""
     assert text_to_datetime(input_text, fuzzy=fuzzy, _ref=REFERENCE) == expected
+
+
+@pytest.mark.parametrize("input_text", ["kounye a", "kounyea", "kounya"])
+@pytest.mark.parametrize("fuzzy", [False, True])
+def test_text_to_datetime_now(input_text, fuzzy):
+    """All spellings of now preserve the complete reference datetime."""
+    reference = REFERENCE.replace(hour=14, minute=27, second=39, microsecond=123456)
+    assert text_to_datetime(input_text, fuzzy=fuzzy, _ref=reference) == reference
+
+
+def test_text_to_datetime_now_without_reference():
+    """Now without an explicit reference resolves to the current time."""
+    before = datetime.now()
+    result = text_to_datetime("kounya")
+    assert before <= result <= datetime.now()
+
+
+def test_text_to_datetime_now_rejects_unparsed_suffix():
+    """Now is a standalone expression, not a prefix for arbitrary text."""
+    with pytest.raises(ValueError, match="error at pos"):
+        text_to_datetime("kounya xyz", fuzzy=False, _ref=REFERENCE)

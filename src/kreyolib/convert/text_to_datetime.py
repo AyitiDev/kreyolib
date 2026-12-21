@@ -74,6 +74,9 @@ ALL_TOKENS = [
         "pase",
         "jodi",
         "jodiya",
+        "kounye",
+        "kounyea",
+        "kounya",
         "avan",
         "aprè",
         "pwochèn",
@@ -196,7 +199,10 @@ class ConversionGrammar(Grammar):
           Optional(Choice(k_article, op_time)),
      )
 
+    op_now = Regex(r"kounye\s*a|kounya")
+
     START = Choice(
+        op_now,
         op_calendar_date,
         op_relative_date_1,
         op_relative_date_2,
@@ -221,9 +227,10 @@ class TextToDateTime:
             self.grm.r_year: "year",
             self.grm.r_pwochen: "pwochen/pwochèn",
             self.grm.r_rel_day: "relative day like jodi a, demen, yè ...",
+            self.grm.op_now: "kounye a, kounyea or kounya",
         }
 
-    def translate(self, text: str, ref: datetime) -> datetime:
+    def translate(self, text: str, ref: datetime | None) -> datetime:
         """Parse a Haitian Creole date expression into a datetime."""
         res = self.grm.parse(text)
         if not res.is_valid:
@@ -237,7 +244,9 @@ class TextToDateTime:
                     return self._handle_relative_date_1(op_node.children, ref)
                 case self.grm.op_relative_date_2:
                     return self._handle_relative_date_2(op_node.children, ref)
-                case self.grm.op_relative_this:
+                case self.grm.op_relative_this | self.grm.op_now:
+                    if op_node.element is self.grm.op_now and ref is None:
+                        ref = datetime.now()
                     return self._handle_op_relative_this(op_node.children, ref)
                 case self.grm.op_relative_day:
                     return self._handle_op_relative_day(op_node.children, ref)
@@ -313,7 +322,7 @@ class TextToDateTime:
         return ref + delta
 
     def _handle_op_relative_this(self, _seq: list, ref: datetime | None) -> datetime:
-        """Resolve a 'this <unit>' expression to the reference datetime."""
+        """Resolve a current-period or current-time expression to the reference datetime."""
         if ref is None:
             dt = date.today()
             ref = datetime(dt.year, dt.month, dt.day)
@@ -409,6 +418,7 @@ def text_to_datetime(
             - Day of the week with a date: "samdi 1 janvye 2019"
 
         Relative dates:
+            - Current time: "kounye a", "kounyea", "kounya"
             - Relative days: "demen", "apre demen"
             - Previous or next periods: "semèn pase",
               "semèn pwochèn", "mwa kap vini a"

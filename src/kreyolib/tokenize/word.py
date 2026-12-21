@@ -16,6 +16,7 @@ EXCLAM_BRANDS = HybridHtRules.NAMES_WITH_EXCLAMATION
 WORD_TOKENIZER = re.compile(
     rf"""
    (?:https?://|www\.)(?:\.(?!\s)|[^\s\.])+|  # Urls
+   \d+[,.]\d+|  # Decimals
    (?:\w+[-.]|[#@])+\w+|  # Accronyms/hastags/mentions
 
    # Preserve abbreviations followed by a dot

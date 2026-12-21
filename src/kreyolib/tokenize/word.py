@@ -17,6 +17,7 @@ WORD_TOKENIZER = re.compile(
     rf"""
    (?:https?://|www\.)(?:\.(?!\s)|[^\s\.])+|  # Urls
    (?:\w+[-.]|[#@])+\w+|  # Accronyms/hastags/mentions
+   \d+[,.]\d+|  # Decimal numbers, e.g. 3.14 and 3,14
 
    # Preserve abbreviations followed by a dot
    # and brand names with exclamation mark

@@ -25,6 +25,22 @@ from kreyolib.tokenize.word import word_tokenize
             "www.reddit.com popilè anpil ui!",
             ["www.reddit.com", "popilè", "anpil", "ui", "!"],
         ),
+        (
+            "Pi se apeprè 3.14",
+            ["Pi", "se", "apeprè", "3.14"],
+        ),
+        (
+            "Li koute 3,14 dola",
+            ["Li", "koute", "3,14", "dola"],
+        ),
+        (
+            "Pri a se 3,14.",
+            ["Pri", "a", "se", "3,14", "."],
+        ),
+        (
+            "Mwen achte liv, plim ak kaye.",
+            ["Mwen", "achte", "liv", ",", "plim", "ak", "kaye", "."],
+        ),
     ],
 )
 def test_word_tokenize(input_text, expected):

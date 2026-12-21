@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Standalone “now” expressions** ([#44](https://github.com/AyitiDev/kreyolib/pull/44)): `text_to_datetime()` now recognizes `kounye a`, `kounyea`, and `kounya` as the current datetime.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

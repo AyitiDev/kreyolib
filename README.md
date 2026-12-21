@@ -360,7 +360,7 @@ print(text_to_datetime("demen a dizè"))
 # datetime(2026, 1, 2, 10, 0)
 ```
 
-The expressions `kounye a`, `kounyea`, and `kounya` mean "now" and return the current datetime, or the supplied reference datetime when one is provided.
+The expressions `kounye a`, `kounyea`, and `kounya` mean "now" and return the current datetime.
 
 Relative expressions can describe durations, previous, current, or upcoming periods, and weekdays.
 

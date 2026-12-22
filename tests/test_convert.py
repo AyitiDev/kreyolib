@@ -225,3 +225,13 @@ def test_text_to_datetime_minus_requires_duration(expression):
     """A minus prefix is not a complete datetime without a count and unit."""
     with pytest.raises(ValueError, match="error at pos"):
         text_to_datetime(expression, fuzzy=False, _ref=REFERENCE)
+
+
+def test_text_to_datetime_mwens_fuzzy_spelling():
+    """A misspelled minus prefix is corrected only in fuzzy mode."""
+    reference = datetime(2026, 1, 1, 0, 3, tzinfo=timezone.utc)
+    assert text_to_datetime("mwenss sis minit", _ref=reference) == reference - timedelta(
+        minutes=6
+    )
+    with pytest.raises(ValueError, match="error at pos"):
+        text_to_datetime("mwenss sis minit", fuzzy=False, _ref=reference)

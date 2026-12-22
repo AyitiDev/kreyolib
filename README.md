@@ -368,6 +368,9 @@ Relative expressions can describe durations, previous, current, or upcoming peri
 print(text_to_datetime("sa gen yon ane"))
 # datetime(2025, 1, 1)
 
+print(text_to_datetime("mwens sis minit"))
+# datetime(2025, 12, 31, 23, 54)
+
 print(text_to_datetime("sa gen 5 jou, kat semèn"))
 # datetime(2025, 11, 29)
 

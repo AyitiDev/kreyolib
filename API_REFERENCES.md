@@ -258,7 +258,7 @@ Relative dates:
 "jedi pase"
 
 Relative durations:
-- Past durations: "sa gen 5 jou"
+- Past durations: "sa gen 5 jou" or "mwens sis minit"
 - Multiple past durations: "sa gen 5 jou, kat semèn"
 
 Time expressions:

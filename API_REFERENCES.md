@@ -222,7 +222,7 @@ Initialize the converter and its parser error mappings.
 #### translate
 
 ```python
-def translate(text: str, ref: datetime) -> datetime
+def translate(text: str, ref: datetime | None) -> datetime
 ```
 
 Parse a Haitian Creole date expression into a datetime.
@@ -250,6 +250,7 @@ Absolute dates:
 - Day of the week with a date: "samdi 1 janvye 2019"
 
 Relative dates:
+- Current time: "kounye a", "kounyea", "kounya"
 - Relative days: "demen", "apre demen"
 - Previous or next periods: "semèn pase",
 "semèn pwochèn", "mwa kap vini a"
@@ -258,7 +259,7 @@ Relative dates:
 "jedi pase"
 
 Relative durations:
-- Past durations: "sa gen 5 jou"
+- Past durations: "sa gen 5 jou" or "mwens sis minit"
 - Multiple past durations: "sa gen 5 jou, kat semèn"
 
 Time expressions:

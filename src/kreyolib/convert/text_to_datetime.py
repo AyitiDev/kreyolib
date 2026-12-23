@@ -70,6 +70,7 @@ ALL_TOKENS = [
         "gen",
         "genyen",
         "nan",
+        "mwens",
         "fè",
         "pase",
         "jodi",
@@ -138,6 +139,7 @@ class ConversionGrammar(Grammar):
     k_genyen = Keyword("genyen")
     k_fe = Keyword("fè")
     k_nan = Keyword("nan")
+    k_mwens = Keyword("mwens")
     k_pase = Keyword("pase")
     k_avan = Keyword("avan")
     k_edmi = Keyword("edmi")
@@ -167,7 +169,7 @@ class ConversionGrammar(Grammar):
     )
 
     op_relative_date_1 = Sequence(
-        Choice(k_sa_gen, k_nan),
+        Choice(k_sa_gen, k_mwens, k_nan),
         List(
             Sequence(Choice(r_num, r_num_alpha), k_unit),
             delimiter=Choice(t_comma, k_e),
@@ -290,7 +292,7 @@ class TextToDateTime:
     def _handle_relative_date_1(self, seq: list, ref: datetime | None) -> datetime:
         """Convert a relative duration expression into a datetime."""
         ref = ref or datetime.now()
-        sign = -1 if seq[0].children[0].element is self.grm.k_sa_gen else 1
+        sign = 1 if seq[0].children[0].element is self.grm.k_nan else -1
 
         params = {}
         for duration in seq[1].children:
@@ -427,7 +429,7 @@ def text_to_datetime(
               "jedi pase"
 
         Relative durations:
-            - Past durations: "sa gen 5 jou"
+            - Past durations: "sa gen 5 jou" or "mwens sis minit"
             - Multiple past durations: "sa gen 5 jou, kat semèn"
 
         Time expressions:

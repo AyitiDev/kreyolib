@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -202,3 +202,36 @@ def test_text_to_datetime_now_rejects_unparsed_suffix():
     """Now is a standalone expression, not a prefix for arbitrary text."""
     with pytest.raises(ValueError, match="error at pos"):
         text_to_datetime("kounya xyz", fuzzy=False, _ref=REFERENCE)
+
+
+@pytest.mark.parametrize("fuzzy", [False, True])
+@pytest.mark.parametrize(
+    "expression, expected",
+    [
+        ("mwens sis minit", datetime(2025, 12, 31, 23, 57, tzinfo=timezone.utc)),
+        ("mwens 6 minit", datetime(2025, 12, 31, 23, 57, tzinfo=timezone.utc)),
+        ("sa gen sis minit", datetime(2025, 12, 31, 23, 57, tzinfo=timezone.utc)),
+        ("nan sis minit", datetime(2026, 1, 1, 0, 9, tzinfo=timezone.utc)),
+    ],
+)
+def test_text_to_datetime_duration_prefix(expression, expected, fuzzy):
+    """Past and future duration prefixes preserve the timezone and direction."""
+    reference = datetime(2026, 1, 1, 0, 3, tzinfo=timezone.utc)
+    assert text_to_datetime(expression, fuzzy=fuzzy, _ref=reference) == expected
+
+
+@pytest.mark.parametrize("expression", ["mwens", "mwens sis"])
+def test_text_to_datetime_minus_requires_duration(expression):
+    """A minus prefix is not a complete datetime without a count and unit."""
+    with pytest.raises(ValueError, match="error at pos"):
+        text_to_datetime(expression, fuzzy=False, _ref=REFERENCE)
+
+
+def test_text_to_datetime_mwens_fuzzy_spelling():
+    """A misspelled minus prefix is corrected only in fuzzy mode."""
+    reference = datetime(2026, 1, 1, 0, 3, tzinfo=timezone.utc)
+    assert text_to_datetime("mwenss sis minit", _ref=reference) == reference - timedelta(
+        minutes=6
+    )
+    with pytest.raises(ValueError, match="error at pos"):
+        text_to_datetime("mwenss sis minit", fuzzy=False, _ref=reference)

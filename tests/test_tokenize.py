@@ -25,6 +25,12 @@ from kreyolib.tokenize.word import word_tokenize
             "www.reddit.com popilè anpil ui!",
             ["www.reddit.com", "popilè", "anpil", "ui", "!"],
         ),
+        ("Mwen rete nan S.A.", ["Mwen", "rete", "nan", "S.A."]),
+        ("U.S.A., S.A.!", ["U.S.A.", ",", "S.A.", "!"]),
+        ("A. B. ap vini", ["A.", "B.", "ap", "vini"]),
+        ("a.b. Li ale.", ["a.b", ".", "Li", "ale", "."]),
+        ("U.S.A nan A.B.example", ["U.S.A", "nan", "A.B.example"]),
+        ("www.S.A.com ak #S.A", ["www.S.A.com", "ak", "#S.A"]),
     ],
 )
 def test_word_tokenize(input_text, expected):

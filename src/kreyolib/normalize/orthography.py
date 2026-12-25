@@ -4,6 +4,7 @@ from string import ascii_lowercase
 import ftfy
 import regex as re
 
+from kreyolib._validation import validate_inputs
 from kreyolib.corpus.chat_abbrvs import CHAT_ABBRVS_MAP
 
 WORD_TOKENIZER = re.compile(r"(?:\w+|[^\w\s])\s*")
@@ -152,6 +153,14 @@ def standardize_text(text: str, *, aggressive: bool = False) -> str:
     Note:
         Newlines are not preserved; expects a single-paragraph format.
     """
+    validate_inputs(
+        "standardize_text",
+        [
+            (text, (str,)),
+            (aggressive, (bool,)),
+        ],
+    )
+
     if not text or text.isspace():
         return ""
 

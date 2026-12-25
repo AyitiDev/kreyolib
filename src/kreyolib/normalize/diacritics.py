@@ -1,8 +1,12 @@
 import unicodedata
 
+from kreyolib._validation import validate_inputs
+
 
 def strip_diacritics(text: str) -> str:
     """Removes diacritic marks entirely (è -> e, ò -> o)."""
+    validate_inputs("strip_diacritics", [(text, (str,))])
+
     if not text or text.isspace():
         return text
 

@@ -11,12 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Runtime input type validation** ([#40](https://github.com/AyitiDev/kreyolib/issues/40)): Public APIs now check top-level argument types and raise `InvalidInputError` with the expected type, actual type, and a truncated value. Every mismatch in a call is collected in one error.
 - **Negative datetime offsets** ([#46](https://github.com/AyitiDev/kreyolib/pull/46)): `text_to_datetime()` recognizes `mwens` for past durations, with support for numeric and spelled-out counts and fuzzy spelling correction.
 - **Standalone “now” expressions** ([#44](https://github.com/AyitiDev/kreyolib/pull/44)): `text_to_datetime()` now recognizes `kounye a`, `kounyea`, and `kounya` as the current datetime.
 
 ### Fixed
 
 - **Dotted initialisms in word tokenization**: Keep uppercase initialisms such as `S.A.` and standalone initials followed by whitespace together as single tokens.
+- **Decimal number tokenization in `word_tokenize()`** ([#42](https://github.com/AyitiDev/kreyolib/pull/42)): Updated `WORD_TOKENIZER` so dot- and comma-separated decimal numbers stay intact as single tokens while trailing sentence punctuation remains separate.
 
 ## [0.7.0] - 2026-12-19
 

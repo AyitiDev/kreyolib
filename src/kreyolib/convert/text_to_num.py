@@ -1,4 +1,5 @@
 from kreyolib._fuzzy import fuzz_find
+from kreyolib._validation import validate_inputs
 from kreyolib.convert._num_vocab import TEXT_TO_NUM
 
 NUMBER_TOKENS = [*TEXT_TO_NUM, "mwens", "pwen", "vigil", "yon"]
@@ -96,6 +97,14 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
             - Large scales are not in strictly descending order
             - "san" appears more than once in the same number group
     """
+    validate_inputs(
+        "text_to_num",
+        [
+            (text, (str,)),
+            (fuzzy, (bool,)),
+        ],
+    )
+
     tokens = text.lower().split()
     sign = 1  # -1 == negative
     is_decimal = False

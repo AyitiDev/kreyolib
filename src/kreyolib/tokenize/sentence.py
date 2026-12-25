@@ -1,5 +1,7 @@
 from yasbd import BoundaryDetector
 
+from kreyolib._validation import validate_inputs
+
 # Initialize the detector and expose the module
 _detector = BoundaryDetector(
     "hybridht",
@@ -18,6 +20,13 @@ def sent_tokenize(text: str, *, preserve_whitespace: bool = False) -> list[str]:
     Returns:
         A list of sentences.
     """
+    validate_inputs(
+        "sent_tokenize",
+        [
+            (text, (str,)),
+            (preserve_whitespace, (bool,)),
+        ],
+    )
     return list(_detector.segment(text, preserve_whitespace=preserve_whitespace))
 
 

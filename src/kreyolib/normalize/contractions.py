@@ -1,5 +1,7 @@
 import regex as re
 
+from kreyolib._validation import validate_inputs
+
 # https://regex101.com/r/sH3MjG/13
 # First branch: clitic + (space or a following auxiliary/verb).
 # Second branch: fused future forms (ma, na, wa, ya) where the clitic
@@ -37,6 +39,8 @@ def expand_contractions(text: str) -> str:
     Returns:
         The text with contractions expanded to full words.
     """
+
+    validate_inputs("expand_contractions", [(text, (str,))])
 
     def replace(match: re.Match) -> str:
         # Extract the matched clitic character (group 1 or the fused form in group 2)

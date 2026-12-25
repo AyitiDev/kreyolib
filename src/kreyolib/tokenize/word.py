@@ -1,6 +1,7 @@
 import regex as re
 from yasbd.utils.trie import build_optimized_pattern
 
+from kreyolib._validation import validate_inputs
 from kreyolib.tokenize._hybrid_ht_rules import HybridHtRules
 
 ABBREVIATIONS = (
@@ -16,11 +17,15 @@ EXCLAM_BRANDS = HybridHtRules.NAMES_WITH_EXCLAMATION
 WORD_TOKENIZER = re.compile(
     rf"""
    (?:https?://|www\.)(?:\.(?!\s)|[^\s\.])+|  # Urls
+
    # Uppercase initials and initialisms with a final dot. Dotted
    # compounds without a final dot still use the general rule below.
    \b(?-i:[A-Z](?:\.[A-Z])+)\.(?!\w)|
    \b(?-i:[A-Z])\.(?=[^\w])|
+
    (?:\w+[-.]|[#@])+\w+|  # Acronyms/hashtags/mentions
+   \d+[,.]\d+|  # Decimals
+   (?:\w+[-.]|[#@])+\w+|  # Accronyms/hastags/mentions
 
    # Preserve abbreviations followed by a dot
    # and brand names with exclamation mark
@@ -44,6 +49,7 @@ def word_tokenize(text: str) -> list[str]:
     Returns:
         A list of word tokens.
     """
+    validate_inputs("word_tokenize", [(text, (str,))])
     return WORD_TOKENIZER.findall(text)
 
 

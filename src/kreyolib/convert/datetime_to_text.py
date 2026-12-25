@@ -3,6 +3,7 @@ from datetime import datetime, time, timedelta
 
 from dateutil.relativedelta import relativedelta
 
+from kreyolib._validation import validate_inputs
 from kreyolib.convert._datetime_vocab import MONTHS, UNIT_TRANSLATION_REV, WEEKDAYS
 
 
@@ -85,6 +86,16 @@ def datetime_to_text(
     Returns:
         A Haitian Creole date, time, or relative-time expression.
     """
+    validate_inputs(
+        "datetime_to_text",
+        [
+            (dt, (datetime, timedelta)),
+            (relative, (bool,)),
+            (max_relative_units, (int,)),
+            (_ref, (datetime, type(None))),
+        ],
+    )
+
     ref = _ref or datetime.now()
     if relative:
         return _convert_to_relative(dt, ref, max_relative_units)

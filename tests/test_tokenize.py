@@ -31,6 +31,14 @@ from kreyolib.tokenize.word import word_tokenize
         ("a.b. Li ale.", ["a.b", ".", "Li", "ale", "."]),
         ("U.S.A nan A.B.example", ["U.S.A", "nan", "A.B.example"]),
         ("www.S.A.com ak #S.A", ["www.S.A.com", "ak", "#S.A"]),
+        (
+            "Pi se apeprè 3.14.",
+            ["Pi", "se", "apeprè", "3.14", "."],
+        ),
+        (
+            "Li koute 3,14 dola.",
+            ["Li", "koute", "3,14", "dola", "."],
+        ),
     ],
 )
 def test_word_tokenize(input_text, expected):

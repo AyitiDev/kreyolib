@@ -1,6 +1,7 @@
 import regex as re
 from yasbd.utils.trie import build_optimized_pattern
 
+from kreyolib._validation import validate_inputs
 from kreyolib.tokenize._hybrid_ht_rules import HybridHtRules
 
 ABBREVIATIONS = (
@@ -41,6 +42,7 @@ def word_tokenize(text: str) -> list[str]:
     Returns:
         A list of word tokens.
     """
+    validate_inputs("word_tokenize", [(text, (str,))])
     return WORD_TOKENIZER.findall(text)
 
 

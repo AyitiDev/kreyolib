@@ -44,6 +44,7 @@ from pyleri import (
 )
 
 from kreyolib._fuzzy import fuzz_find
+from kreyolib._validation import validate_inputs
 from kreyolib.convert._datetime_vocab import (
     DATE_NORMALIZATIONS,
     LEXICAL_HOURS,
@@ -453,6 +454,15 @@ def text_to_datetime(
     Raises:
         ValueError: If the text cannot be parsed as a datetime.
     """
+    validate_inputs(
+        "text_to_datetime",
+        [
+            (text, (str,)),
+            (fuzzy, (bool,)),
+            (_ref, (datetime, type(None))),
+        ],
+    )
+
     global _converter
     if _converter is None:
         _converter = TextToDateTime()

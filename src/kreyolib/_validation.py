@@ -30,6 +30,5 @@ def validate_inputs(
 
     if errors:
         raise InvalidInputError(
-            f"{len(errors)} validation error(s) for {function_name}.\n"
-            + "\n".join(errors)
+            f"{len(errors)} validation error(s) for {function_name}.\n" + "\n".join(errors)
         )

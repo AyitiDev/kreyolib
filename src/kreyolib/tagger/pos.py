@@ -4,6 +4,7 @@ from pathlib import Path
 import joblib
 from nltk.tokenize import RegexpTokenizer
 
+from kreyolib._validation import validate_inputs
 from kreyolib.normalize.contractions import CONTRACTIONS_MAP
 
 _MODEL_PATH = Path(__file__).parent / "data" / "pos_tagger.joblib"
@@ -142,6 +143,14 @@ def tag(inputs: str | list[str], *, contractions_split: bool = True) -> list[tup
     Returns:
         A list of tuples containing each token and its corresponding part-of-speech tag.
     """
+    validate_inputs(
+        "tag",
+        [
+            (inputs, (str, list)),
+            (contractions_split, (bool,)),
+        ],
+    )
+
     if not inputs:
         return []
 

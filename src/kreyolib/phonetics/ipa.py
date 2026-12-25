@@ -1,5 +1,6 @@
 import re
 
+from kreyolib._validation import validate_inputs
 from kreyolib.phonetics.syllable import syllabify
 
 # fmt: off
@@ -56,6 +57,14 @@ def word_to_ipa(word: str, delimiter: str = ".") -> str:
     Returns:
         str: The IPA representation with syllable boundaries.
     """
+    validate_inputs(
+        "word_to_ipa",
+        [
+            (word, (str,)),
+            (delimiter, (str,)),
+        ],
+    )
+
     word = word.lower()
     syllables = syllabify(word)
     ipa_syllables = [_token_to_ipa(syl) for syl in syllables]

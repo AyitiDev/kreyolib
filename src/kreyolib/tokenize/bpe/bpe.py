@@ -5,6 +5,8 @@ from typing import Any, BinaryIO
 import numpy as np
 import sentencepiece as spm
 
+from kreyolib._validation import validate_inputs
+
 _MODEL_PATH = Path(__file__).parent / "data" / "ht.wiki.bpe.vs5000.model"
 _BIN_PATH = Path(__file__).parent / "data" / "ht.wiki.bpe.vs5000.d100.w2v.bin"
 
@@ -99,6 +101,14 @@ def bpe_tokenize(text: str, *, lowercase: bool = True) -> dict[str, Any]:
             - "embeddings": Array of shape `(seq_len, dim)` containing
               subword embeddings.
     """
+    validate_inputs(
+        "bpe_tokenize",
+        [
+            (text, (str,)),
+            (lowercase, (bool,)),
+        ],
+    )
+
     if not text or text.isspace():
         _, dim = _read_header()
         return {

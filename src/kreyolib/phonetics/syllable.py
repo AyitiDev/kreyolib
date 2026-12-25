@@ -1,6 +1,7 @@
 import re
 
 from kreyolib import CONSONANTS
+from kreyolib._validation import validate_inputs
 
 # Tokenize into vowel clusters, common digraphs, or fallback single chars/consonants
 _TOKENIZER = re.compile(
@@ -21,6 +22,8 @@ def syllabify(word: str) -> list[str]:
     Returns:
         A list containing the segmented syllable chunks.
     """
+    validate_inputs("syllabify", [(word, (str,))])
+
     tokens = _TOKENIZER.findall(word)
     vowel_indices = [i for i, t in enumerate(tokens) if _VOWEL_PATTERN.match(t)]
 

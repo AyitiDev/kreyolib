@@ -1,6 +1,7 @@
 import re
 from decimal import Decimal
 
+from kreyolib._validation import validate_inputs
 from kreyolib.convert._num_vocab import IRREG_ORDINAL_MAP, NUM_TO_TEXT, SCALES, TEXT_TO_NUM
 
 # Scales that ussualy take the prefix `yon`
@@ -72,6 +73,14 @@ def num_to_text(input_num: int, *, ordinal: bool = False) -> str:
         ValueError: If input_num is greater than or equal to 10**24, or if
             ordinal is True and input_num is less than 1.
     """
+    validate_inputs(
+        "num_to_text",
+        [
+            (input_num, (int, float)),
+            (ordinal, (bool,)),
+        ],
+    )
+
     if ordinal and (isinstance(input_num, float) or input_num < 1):
         raise ValueError("ordinal form requires a integer and must be greater than zero")
 

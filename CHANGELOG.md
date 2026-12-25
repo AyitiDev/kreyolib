@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Runtime input type validation** ([#40](https://github.com/AyitiDev/kreyolib/issues/40)): Public APIs now check top-level argument types and raise `InvalidInputError` with the expected type, actual type, and a truncated value. Every mismatch in a call is collected in one error.
 - **Negative datetime offsets** ([#46](https://github.com/AyitiDev/kreyolib/pull/46)): `text_to_datetime()` recognizes `mwens` for past durations, with support for numeric and spelled-out counts and fuzzy spelling correction.
 - **Standalone “now” expressions** ([#44](https://github.com/AyitiDev/kreyolib/pull/44)): `text_to_datetime()` now recognizes `kounye a`, `kounyea`, and `kounya` as the current datetime.
 

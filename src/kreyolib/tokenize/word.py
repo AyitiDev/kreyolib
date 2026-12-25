@@ -17,6 +17,13 @@ EXCLAM_BRANDS = HybridHtRules.NAMES_WITH_EXCLAMATION
 WORD_TOKENIZER = re.compile(
     rf"""
    (?:https?://|www\.)(?:\.(?!\s)|[^\s\.])+|  # Urls
+
+   # Uppercase initials and initialisms with a final dot. Dotted
+   # compounds without a final dot still use the general rule below.
+   \b(?-i:[A-Z](?:\.[A-Z])+)\.(?!\w)|
+   \b(?-i:[A-Z])\.(?=[^\w])|
+
+   (?:\w+[-.]|[#@])+\w+|  # Acronyms/hashtags/mentions
    \d+[,.]\d+|  # Decimals
    (?:\w+[-.]|[#@])+\w+|  # Accronyms/hastags/mentions
 

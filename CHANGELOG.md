@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Dotted initialisms in word tokenization**: Keep uppercase initialisms such as `S.A.` and standalone initials followed by whitespace together as single tokens.
 - **Decimal number tokenization in `word_tokenize()`** ([#42](https://github.com/AyitiDev/kreyolib/pull/42)): Updated `WORD_TOKENIZER` so dot- and comma-separated decimal numbers stay intact as single tokens while trailing sentence punctuation remains separate.
 
 ## [0.7.0] - 2026-12-19

@@ -14,6 +14,10 @@ REFERENCE = datetime(2026, 1, 1)
     "input_num, expected",
     [
         (0, "zewo"),
+        (0.8, "zewo pwen uit"),
+        (1.5, "en pwen senk"),
+        (-12.75, "mwens douz pwen swasannkinz"),
+        (1e-7, "zewo pwen zewo zewo zewo zewo zewo zewo en"),
         (0.17, "zewo pwen disèt"),
         (0.014, "zewo pwen zewo katòz"),
         (-5, "mwens senk"),
@@ -101,12 +105,20 @@ def test_text_to_num(input_text, fuzzy, expected):
     assert text_to_num(input_text, fuzzy=fuzzy) == expected
 
 
+@pytest.mark.parametrize("number", [0.001, -1.002, 1e-7])
+def test_decimal_round_trip_with_leading_zeros(number):
+    assert text_to_num(num_to_text(number), fuzzy=False) == number
+
+
 @pytest.mark.parametrize(
     "number, error_message",
     [
         ("Sa pa yon chif", "Unrecognized number word"),
         ("Kat mwens dis", "only appear at the start"),
         ("twa pwen twa pwen de", "can only contain one"),
+        ("zewo zewo", "consecutive identical"),
+        ("en pwen senk senk", "consecutive identical"),
+        ("en pwen senk zewo zewo", "consecutive identical"),
         ("mil mil", "consecutive identical"),
         ("senk senk", "consecutive identical"),
         ("sann", "Unrecognized number word"),

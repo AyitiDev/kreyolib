@@ -93,7 +93,7 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
             required confidence threshold.
             - If "mwens" appears other than at the start
             - More than one decimal separator is present
-            - consecutive identical word is found
+            - consecutive identical words occur outside leading fractional zeros
             - Large scales are not in strictly descending order
             - "san" appears more than once in the same number group
     """
@@ -150,7 +150,9 @@ def text_to_num(text: str, *, fuzzy: bool = True) -> int | float:
         except KeyError:
             raise ValueError(f"Unrecognized number word (token num {i}): {word!r}") from None
 
-        prev_word = word
+        # Each leading fractional zero represents a decimal place.
+        leading_zero = is_decimal and prev_word is None and word == "zewo"
+        prev_word = None if leading_zero else word
 
     return _finalize(
         sign=sign,

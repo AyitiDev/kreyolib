@@ -91,14 +91,14 @@ def num_to_text(input_num: int, *, ordinal: bool = False) -> str:
 
     if input_num >= 10**24:
         raise ValueError(f"number too large. Maximum supported is 10**24 - 1, got {input_num}")
-    whole = round(input_num)
+    whole = int(input_num)
     sequence += _num_to_text_seq(whole)
 
     decimal_part = Decimal(str(input_num)) % 1
     if not decimal_part:
         return _finalize(sequence, ordinal=ordinal)
 
-    target = str(decimal_part).split(".")[1]  # e.g., 0.014 = 014
+    target = format(decimal_part, "f").split(".")[1]  # e.g., 0.014 = 014
     fract_digits = int(target)
     leading_zero_count = len(target) - len(str(fract_digits))
 
